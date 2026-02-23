@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Measurement & Pricing Calculator</title>
+    <script>
+        // Set dark mode as default immediately to prevent bright flash
+        let savedTheme = 'dark';
+        try {
+            if (localStorage.getItem('theme')) {
+                savedTheme = localStorage.getItem('theme');
+            }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --border-color: #cbd5e1;
+            --input-bg: #f8fafc;
+            --result-bg: #eff6ff;
+            --result-border: #bfdbfe;
+            --muted-text: #64748b;
+            --highlight-text: #059669;
+            --warning-text: #dc2626;
+            --card-title: #1e3a8a;
+            --grid-text: #1e40af;
+            --accent-orange: #d97706;
+            --grid-border-alert: #fca5a5;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: #1e293b;
+            --primary-color: #3b82f6;
+            --primary-hover: #60a5fa;
+            --border-color: #475569;
+            --input-bg: #0f172a;
+            --result-bg: #172554;
+            --result-border: #1e3a8a;
+            --muted-text: #94a3b8;
+            --highlight-text: #34d399;
+            --warning-text: #f87171;
+            --card-title: #60a5fa;
+            --grid-text: #93c5fd;
+            --accent-orange: #fbbf24;
+            --grid-border-alert: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            line-height: 1.6;
+            margin: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: var(--card-title);
+            font-size: 1.5em;
+            margin: 0;
+            flex: 1;
+            text-align: center;
+        }
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2em;
+            margin-left: 10px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+        h2 {
+            color: var(--card-title);
+            font-size: 1.2em;
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 0.9em; 
+            color: var(--muted-text);
+            margin-bottom: 15px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .input-group {
+            flex: 1;
+            min-width: 140px;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-bottom: 6px;
+            color: var(--muted-text);
+        }
+        input, select {
+            padding: 14px; 
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px; 
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            width: 100%;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 14px;
+            border-radius: 8px;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 5px;
+            min-height: 48px;
+        }
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--result-bg);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 8px;
+            display: none;
+            word-wrap: break-word;
+        }
+        .grid-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        @media (min-width: 600px) {
+            .grid-results {
+                grid-template-columns: repeat(3, 1fr); 
+            }
+        }
+        .grid-item {
+            background: var(--card-bg);
+            padding: 12px 8px;
+            border: 1px solid var(--result-border);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--grid-text);
+            font-size: 1.05em;
+        }
+        .grid-item span {
+            display: block;
+            font-size: 0.75em;
+            color: var(--muted-text);
+            font-weight: normal;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .highlight-text {
+            font-size: 1.4em; 
+            color: var(--highlight-text); 
+            display:block; 
+            margin-top: 4px;
+            font-weight: bold;
+        }
+        .warning {
+            color: var(--warning-text);
+            font-size: 0.9em;
+            margin-top: 10px;
+            display: none;
+        }
+        .section-title {
+            margin-top: 20px;
+            font-size: 1.05em;
+            color: var(--card-title);
+            font-weight: bold;
+            border-bottom: 1px solid var(--result-border);
+            padding-bottom: 5px;
+        }
+        .additional-costs-box {
+            margin-bottom: 15px; 
+            padding: 12px; 
+            background: var(--card-bg); 
+            border: 1px solid var(--result-border); 
+            border-radius: 8px;
+        }
+        .cost-row {
+            display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.95em;
+        }
+        .grand-total-row {
+            border-top: 1px dashed var(--border-color); 
+            margin-top: 10px; 
+            padding-top: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 1.2em; 
+            color: var(--highlight-text);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-container">
+        <h1>Land Measurement & Pricing</h1>
+        <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙</button>
+    </div>
+
+    <!-- CALCULATOR TYPE SELECTOR -->
+    <div class="card" style="text-align: center; padding: 15px;">
+        <label for="calcSelector" style="font-size: 1.1em; color: var(--card-title); display: block; margin-bottom: 10px;">Select Calculator Type:</label>
+        <select id="calcSelector" onchange="toggleCalculator()" style="width: 100%; max-width: 350px; font-weight: bold; color: var(--grid-text); background-color: var(--result-bg); border-color: var(--result-border); cursor: pointer; padding: 12px; border-radius: 8px; font-size: 16px;">
+            <option value="cost" selected>Area to Total Price</option>
+            <option value="budget">Budget to Area</option>
+            <option value="dimension">Find Missing Side (L/B)</option>
+        </select>
+    </div>
+
+    <!-- 1. TOTAL COST CALCULATOR (Default) -->
+    <div class="card" id="cardCost">
+        <h2>Area to Total Price</h2>
+        <p>Calculate total cost based on the area you want to buy.</p>
+        <div class="form-row">
+            <div class="input-group">
+                <label>Area Value</label>
+                <input type="number" id="costAreaVal" placeholder="e.g., 5">
+            </div>
+            <div class="input-group">
+                <label>Area Unit</label>
+                <select id="costAreaUnit">
+                    <option value="sqft" selected>Sq Ft</option>
+                    <option value="kuzhi">Kuzhi</option>
+                    <option value="cent">Cent</option>
+                    <option value="ground">Ground</option>
+                    <option value="maa">Maa</option>
+                    <option value="acre">Acre</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Price Rate (₹)</label>
+                <input type="number" id="costRate" placeholder="e.g., 50000">
+            </div>
+            <div class="input-group">
+                <label>Rate Per Unit</label>
+                <select id="costRateUnit">
+                    <option value="sqft" selected>Per Sq Ft</option>
+                    <option value="kuzhi">Per Kuzhi</option>
+                    <option value="cent">Per Cent</option>
+                    <option value="ground">Per Ground</option>
+                    <option value="acre">Per Acre</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Known Side (ft) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costKnownSide" placeholder="e.g., 60">
+            </div>
+        </div>
+        
+        <div class="form-row" style="background: var(--input-bg); padding: 12px; border-radius: 8px; border: 1px dashed var(--border-color);">
+            <div class="input-group">
+                <label>Brokerage (%) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costBrokerage" placeholder="e.g., 2">
+            </div>
+            <div class="input-group">
+                <label>Guideline Rate (₹) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costGuideline" placeholder="e.g., 2000">
+            </div>
+            <div class="input-group">
+                <label>Registration (%) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costRegPercent" placeholder="e.g., 11">
+            </div>
+        </div>
+        
+        <button onclick="calculateTotalCost()">Calculate Total Cost</button>
+        <div id="costWarning" class="warning">Please enter both area and rate.</div>
+        <div id="costResult" class="result-box"></div>
+    </div>
+
+    <!-- 2. BUDGET CALCULATOR -->
+    <div class="card" id="cardBudget" style="display: none;">
+        <h2>Budget to Area</h2>
+        <p>Find out how much land you can buy with a specific budget.</p>
+        <div class="form-row">
+            <div class="input-group">
+                <label>Total Budget (₹)</label>
+                <input type="number" id="budgetAmount" placeholder="e.g., 1000000">
+            </div>
+            <div class="input-group">
+                <label>Price Per Unit (₹)</label>
+                <input type="number" id="budgetPrice" placeholder="e.g., 50000">
+            </div>
+            <div class="input-group" style="min-width: 100%;">
+                <label>Pricing Unit</label>
+                <select id="budgetPriceUnit">
+                    <option value="sqft" selected>Per Sq Ft</option>
+                    <option value="kuzhi">Per Kuzhi</option>
+                    <option value="cent">Per Cent</option>
+                    <option value="ground">Per Ground</option>
+                    <option value="maa">Per Maa</option>
+                    <option value="acre">Per Acre</option>
+                </select>
+            </div>
+        </div>
+        <button onclick="calculateBudget()">Calculate Area</button>
+        <div id="budgetWarning" class="warning">Please enter both budget and price.</div>
+        <div id="budgetResult" class="result-box"></div>
+    </div>
+
+    <!-- 3. DIMENSION CALCULATOR -->
+    <div class="card" id="cardDimension" style="display: none;">
+        <h2>Find Missing Side (L/B)</h2>
+        <p>Enter your total area and frontage/length to find the other side.</p>
+        <div class="form-row">
+            <div class="input-group">
+                <label>Total Area</label>
+                <input type="number" id="dimAreaVal" placeholder="e.g., 100">
+            </div>
+            <div class="input-group">
+                <label>Area Unit</label>
+                <select id="dimAreaUnit">
+                    <option value="sqft" selected>Sq Ft</option>
+                    <option value="kuzhi">Kuzhi</option>
+                    <option value="cent">Cent</option>
+                    <option value="ground">Ground</option>
+                    <option value="maa">Maa</option>
+                    <option value="acre">Acre</option>
+                </select>
+            </div>
+            <div class="input-group" style="min-width: 100%;">
+                <label>Known Side (ft)</label>
+                <input type="number" id="dimKnownSide" placeholder="e.g., 60">
+            </div>
+        </div>
+        <button onclick="calculateDimension()">Calculate Missing Side</button>
+        <div id="dimWarning" class="warning">Please enter both area and known side length.</div>
+        <div id="dimResult" class="result-box"></div>
+    </div>
+
+</div>
+
+<script>
+    // Standard conversion rates to Square Feet
+    const sqftRatios = {
+        "sqft": 1,
+        "kuzhi": 144,
+        "cent": 435.6,
+        "ground": 2400,
+        "maa": 14400,
+        "acre": 43560
+    };
+
+    // Formatter for Indian Rupees
+    const formatINR = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+    });
+
+    // Helper to format area numbers nicely (up to 2 decimal places)
+    const formatArea = (num) => {
+        return Number(Math.round(num * 100) / 100).toLocaleString('en-IN');
+    };
+
+    function toggleCalculator() {
+        const selector = document.getElementById('calcSelector').value;
+        document.getElementById('cardBudget').style.display = selector === 'budget' ? 'block' : 'none';
+        document.getElementById('cardDimension').style.display = selector === 'dimension' ? 'block' : 'none';
+        document.getElementById('cardCost').style.display = selector === 'cost' ? 'block' : 'none';
+        hideWarnings();
+    }
+
+    // Initialize the correct view and theme on page load
+    window.onload = function() {
+        toggleCalculator();
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        document.getElementById('themeToggle').innerHTML = currentTheme === 'dark' ? '☀️' : '🌙';
+    };
+
+    function hideWarnings() {
+        document.getElementById('budgetWarning').style.display = 'none';
+        document.getElementById('dimWarning').style.display = 'none';
+        document.getElementById('costWarning').style.display = 'none';
+    }
+
+    function generateAreaGrid(totalSqft) {
+        return `
+            <div class="grid-results">
+                <div class="grid-item"><span>Sq Feet</span>${formatArea(totalSqft)}</div>
+                <div class="grid-item"><span>Kuzhi</span>${formatArea(totalSqft / sqftRatios.kuzhi)}</div>
+                <div class="grid-item"><span>Cent</span>${formatArea(totalSqft / sqftRatios.cent)}</div>
+                <div class="grid-item"><span>Ground</span>${formatArea(totalSqft / sqftRatios.ground)}</div>
+                <div class="grid-item"><span>Maa</span>${formatArea(totalSqft / sqftRatios.maa)}</div>
+                <div class="grid-item"><span>Acre</span>${formatArea(totalSqft / sqftRatios.acre)}</div>
+            </div>
+        `;
+    }
+
+    function generatePriceGrid(pricePerSqft) {
+        return `
+            <div class="grid-results">
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Sq Ft</span>${formatINR.format(pricePerSqft * sqftRatios.sqft)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Kuzhi</span>${formatINR.format(pricePerSqft * sqftRatios.kuzhi)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Cent</span>${formatINR.format(pricePerSqft * sqftRatios.cent)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Ground</span>${formatINR.format(pricePerSqft * sqftRatios.ground)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Maa</span>${formatINR.format(pricePerSqft * sqftRatios.maa)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Acre</span>${formatINR.format(pricePerSqft * sqftRatios.acre)}</div>
+            </div>
+        `;
+    }
+
+    function calculateTotalCost() {
+        hideWarnings();
+        const areaVal = parseFloat(document.getElementById('costAreaVal').value);
+        const areaUnit = document.getElementById('costAreaUnit').value;
+        const rate = parseFloat(document.getElementById('costRate').value);
+        const rateUnit = document.getElementById('costRateUnit').value;
+        const knownSide = parseFloat(document.getElementById('costKnownSide').value);
+        
+        const brokeragePct = parseFloat(document.getElementById('costBrokerage').value) || 0;
+        const guidelineRate = parseFloat(document.getElementById('costGuideline').value) || 0;
+        const regPct = parseFloat(document.getElementById('costRegPercent').value) || 0;
+        
+        const resultBox = document.getElementById('costResult');
+
+        if (!areaVal || !rate) {
+            document.getElementById('costWarning').style.display = 'block';
+            resultBox.style.display = "none";
+            return;
+        }
+
+        // 1. Convert total area to sqft
+        const totalSqft = areaVal * sqftRatios[areaUnit];
+        // 2. Convert sqft back to the unit that the rate is charged in
+        const areaInRateUnit = totalSqft / sqftRatios[rateUnit];
+        // 3. Multiply by rate
+        const totalCost = areaInRateUnit * rate;
+        // 4. Calculate price per sqft
+        const pricePerSqft = totalCost / totalSqft;
+
+        // 5. Additional Costs
+        const brokerageAmount = totalCost * (brokeragePct / 100);
+        
+        let regAmount = 0;
+        let totalGuidelineValue = 0;
+        if (regPct > 0) {
+            if (guidelineRate > 0) {
+                totalGuidelineValue = areaInRateUnit * guidelineRate; 
+                regAmount = totalGuidelineValue * (regPct / 100);
+            } else {
+                regAmount = totalCost * (regPct / 100);
+            }
+        }
+
+        const grandTotal = totalCost + brokerageAmount + regAmount;
+
+        let html = `
+            <div style="margin-bottom: 15px;">
+                <div style="font-size: 0.9em; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.5px;">Land Market Value</div>
+                <span class="highlight-text">${formatINR.format(totalCost)}</span>
+            </div>
+        `;
+
+        if (brokeragePct > 0 || regPct > 0) {
+            html += `<div class="additional-costs-box">`;
+            html += `<div style="font-weight: bold; margin-bottom: 10px; color: var(--card-title);">Additional Costs:</div>`;
+            
+            if (brokeragePct > 0) {
+                html += `<div class="cost-row">
+                            <span>Brokerage (${brokeragePct}%):</span>
+                            <strong>${formatINR.format(brokerageAmount)}</strong>
+                         </div>`;
+            }
+            
+            if (regPct > 0) {
+                if (guidelineRate > 0) {
+                    html += `<div class="cost-row">
+                                <span>Registration (${regPct}% of ${formatINR.format(totalGuidelineValue)} GLV):</span>
+                                <strong>${formatINR.format(regAmount)}</strong>
+                             </div>`;
+                } else {
+                    html += `<div class="cost-row">
+                                <span>Registration (${regPct}% of Market Value):</span>
+                                <strong>${formatINR.format(regAmount)}</strong>
+                             </div>`;
+                }
+            }
+            
+            html += `<div class="grand-total-row">
+                        <strong>Grand Total:</strong>
+                        <strong>${formatINR.format(grandTotal)}</strong>
+                     </div>`;
+            html += `</div>`;
+        }
+
+        if (knownSide) {
+            const missingSide = totalSqft / knownSide;
+            html += `
+                <div style="margin-bottom: 15px; font-size: 1.1em;">
+                    <strong>Dimensions:</strong> ${formatArea(knownSide)} ft &times; <span style="color: var(--accent-orange); font-weight: bold;">${formatArea(missingSide)} ft</span> 
+                    <div style="font-size: 0.8em; color: var(--muted-text); margin-top: 3px;">
+                        Calculation: ${formatArea(totalSqft)} sq ft / ${formatArea(knownSide)} ft = ${formatArea(missingSide)} ft
+                    </div>
+                </div>
+            `;
+        }
+
+        html += `<div class="section-title">Price Breakdown per Unit</div>`;
+        html += generatePriceGrid(pricePerSqft);
+
+        html += `<div class="section-title">Total Area Conversions</div>`;
+        html += generateAreaGrid(totalSqft);
+
+        resultBox.innerHTML = html;
+        resultBox.style.display = "block";
+    }
+
+    function calculateBudget() {
+        hideWarnings();
+        const budget = parseFloat(document.getElementById('budgetAmount').value);
+        const price = parseFloat(document.getElementById('budgetPrice').value);
+        const priceUnit = document.getElementById('budgetPriceUnit').value;
+        const resultBox = document.getElementById('budgetResult');
+
+        if (!budget || !price) {
+            document.getElementById('budgetWarning').style.display = 'block';
+            resultBox.style.display = "none";
+            return;
+        }
+
+        const totalPurchasableUnits = budget / price;
+        const totalSqft = totalPurchasableUnits * sqftRatios[priceUnit];
+        const pricePerSqft = price / sqftRatios[priceUnit];
+
+        let html = `<div style="margin-bottom: 10px;"><strong>With ${formatINR.format(budget)}, you can buy:</strong></div>`;
+        html += generateAreaGrid(totalSqft);
+        
+        html += `<div class="section-title">Based on Price Breakdown</div>`;
+        html += generatePriceGrid(pricePerSqft);
+
+        resultBox.innerHTML = html;
+        resultBox.style.display = "block";
+    }
+
+    function calculateDimension() {
+        hideWarnings();
+        const areaVal = parseFloat(document.getElementById('dimAreaVal').value);
+        const areaUnit = document.getElementById('dimAreaUnit').value;
+        const knownSide = parseFloat(document.getElementById('dimKnownSide').value);
+        const resultBox = document.getElementById('dimResult');
+
+        if (!areaVal || !knownSide) {
+            document.getElementById('dimWarning').style.display = 'block';
+            resultBox.style.display = "none";
+            return;
+        }
+
+        const totalSqft = areaVal * sqftRatios[areaUnit];
+        const missingSide = totalSqft / knownSide;
+
+        let html = `
+            <div style="margin-bottom: 10px;"><strong>Total Area:</strong> ${formatArea(totalSqft)} sq ft</div>
+            <div><strong>Missing Side Length:</strong></div>
+            <span class="highlight-text" style="color: var(--accent-orange);">${formatArea(missingSide)} feet</span>
+        `;
+        
+        html += `<div class="section-title">Total Area Conversions</div>`;
+        html += generateAreaGrid(totalSqft);
+
+        resultBox.innerHTML = html;
+        resultBox.style.display = "block";
+    }
+
+    // --- THEME LOGIC ---
+    function toggleTheme() {
+        const body = document.documentElement;
+        const currentTheme = body.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', newTheme);
+        
+        const themeBtn = document.getElementById('themeToggle');
+        themeBtn.innerHTML = newTheme === 'dark' ? '☀️' : '🌙';
+        
+        try {
+            localStorage.setItem('theme', newTheme);
+        } catch (e) {}
+    }
+</script>
+
+</body>
+</html>
