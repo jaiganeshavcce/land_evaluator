@@ -255,137 +255,140 @@
 
 <div class="container">
     <div class="header-container">
-        <h1>Land Measurement & Pricing</h1>
-        <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙</button>
+        <h1 data-i18n="title">Land Measurement & Pricing</h1>
+        <div style="display: flex; gap: 10px;">
+            <button id="langToggle" class="theme-toggle" onclick="toggleLang()" style="font-size: 0.9em; font-weight: bold; padding: 0 5px;" aria-label="Toggle Language">தமிழ்</button>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
     </div>
 
     <!-- CALCULATOR TYPE SELECTOR -->
     <div class="card" style="text-align: center; padding: 15px;">
-        <label for="calcSelector" style="font-size: 1.1em; color: var(--card-title); display: block; margin-bottom: 10px;">Select Calculator Type:</label>
+        <label for="calcSelector" data-i18n="selectCalcType" style="font-size: 1.1em; color: var(--card-title); display: block; margin-bottom: 10px;">Select Calculator Type:</label>
         <select id="calcSelector" onchange="toggleCalculator()" style="width: 100%; max-width: 350px; font-weight: bold; color: var(--grid-text); background-color: var(--result-bg); border-color: var(--result-border); cursor: pointer; padding: 12px; border-radius: 8px; font-size: 16px;">
-            <option value="cost" selected>Area to Total Price</option>
-            <option value="budget">Budget to Area</option>
-            <option value="dimension">Find Missing Side (L/B)</option>
+            <option value="cost" data-i18n="calc1Title" selected>Area to Total Price</option>
+            <option value="budget" data-i18n="calc2Title">Budget to Area</option>
+            <option value="dimension" data-i18n="calc3Title">Find Missing Side (L/B)</option>
         </select>
     </div>
 
     <!-- 1. TOTAL COST CALCULATOR (Default) -->
     <div class="card" id="cardCost">
-        <h2>Area to Total Price</h2>
-        <p>Calculate total cost based on the area you want to buy.</p>
+        <h2 data-i18n="calc1Title">Area to Total Price</h2>
+        <p data-i18n="calc1Desc">Calculate total cost based on the area you want to buy.</p>
         <div class="form-row">
             <div class="input-group">
-                <label>Area Value</label>
-                <input type="number" id="costAreaVal" placeholder="e.g., 5">
+                <label data-i18n="areaVal">Area Value</label>
+                <input type="number" id="costAreaVal" data-i18n-ph="eg5" placeholder="e.g., 5">
             </div>
             <div class="input-group">
-                <label>Area Unit</label>
+                <label data-i18n="areaUnit">Area Unit</label>
                 <select id="costAreaUnit">
-                    <option value="sqft" selected>Sq Ft</option>
-                    <option value="kuzhi">Kuzhi</option>
-                    <option value="cent">Cent</option>
-                    <option value="ground">Ground</option>
-                    <option value="maa">Maa</option>
-                    <option value="acre">Acre</option>
+                    <option value="sqft" data-i18n="optSqFt" selected>Sq Ft</option>
+                    <option value="kuzhi" data-i18n="optKuzhi">Kuzhi</option>
+                    <option value="cent" data-i18n="optCent">Cent</option>
+                    <option value="ground" data-i18n="optGround">Ground</option>
+                    <option value="maa" data-i18n="optMaa">Maa</option>
+                    <option value="acre" data-i18n="optAcre">Acre</option>
                 </select>
             </div>
             <div class="input-group">
-                <label>Price Rate (₹)</label>
-                <input type="number" id="costRate" placeholder="e.g., 50000">
+                <label data-i18n="priceRate">Price Rate (₹)</label>
+                <input type="number" id="costRate" data-i18n-ph="eg50000" placeholder="e.g., 50000">
             </div>
             <div class="input-group">
-                <label>Rate Per Unit</label>
+                <label data-i18n="ratePerUnit">Rate Per Unit</label>
                 <select id="costRateUnit">
-                    <option value="sqft" selected>Per Sq Ft</option>
-                    <option value="kuzhi">Per Kuzhi</option>
-                    <option value="cent">Per Cent</option>
-                    <option value="ground">Per Ground</option>
-                    <option value="acre">Per Acre</option>
+                    <option value="sqft" data-i18n="optPerSqFt" selected>Per Sq Ft</option>
+                    <option value="kuzhi" data-i18n="optPerKuzhi">Per Kuzhi</option>
+                    <option value="cent" data-i18n="optPerCent">Per Cent</option>
+                    <option value="ground" data-i18n="optPerGround">Per Ground</option>
+                    <option value="acre" data-i18n="optPerAcre">Per Acre</option>
                 </select>
             </div>
             <div class="input-group">
-                <label>Known Side (ft) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
-                <input type="number" id="costKnownSide" placeholder="e.g., 60">
+                <label data-i18n="knownSide">Known Side (ft) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costKnownSide" data-i18n-ph="eg60" placeholder="e.g., 60">
             </div>
         </div>
         
         <div class="form-row" style="background: var(--input-bg); padding: 12px; border-radius: 8px; border: 1px dashed var(--border-color);">
             <div class="input-group">
-                <label>Brokerage (%) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
-                <input type="number" id="costBrokerage" placeholder="e.g., 2">
+                <label data-i18n="brokerage">Brokerage (%) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costBrokerage" data-i18n-ph="eg2" placeholder="e.g., 2">
             </div>
             <div class="input-group">
-                <label>Guideline Rate (₹) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
-                <input type="number" id="costGuideline" placeholder="e.g., 2000">
+                <label data-i18n="guideline">Guideline Rate (₹) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costGuideline" data-i18n-ph="eg2000" placeholder="e.g., 2000">
             </div>
             <div class="input-group">
-                <label>Registration (%) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
-                <input type="number" id="costRegPercent" placeholder="e.g., 11">
+                <label data-i18n="registration">Registration (%) <small style="font-weight:normal; color:var(--muted-text);">(Optional)</small></label>
+                <input type="number" id="costRegPercent" data-i18n-ph="eg11" placeholder="e.g., 11">
             </div>
         </div>
         
-        <button onclick="calculateTotalCost()">Calculate Total Cost</button>
-        <div id="costWarning" class="warning">Please enter both area and rate.</div>
+        <button onclick="calculateTotalCost()" data-i18n="calcTotalBtn">Calculate Total Cost</button>
+        <div id="costWarning" class="warning" data-i18n="warn1">Please enter both area and rate.</div>
         <div id="costResult" class="result-box"></div>
     </div>
 
     <!-- 2. BUDGET CALCULATOR -->
     <div class="card" id="cardBudget" style="display: none;">
-        <h2>Budget to Area</h2>
-        <p>Find out how much land you can buy with a specific budget.</p>
+        <h2 data-i18n="calc2Title">Budget to Area</h2>
+        <p data-i18n="calc2Desc">Find out how much land you can buy with a specific budget.</p>
         <div class="form-row">
             <div class="input-group">
-                <label>Total Budget (₹)</label>
-                <input type="number" id="budgetAmount" placeholder="e.g., 1000000">
+                <label data-i18n="totalBudget">Total Budget (₹)</label>
+                <input type="number" id="budgetAmount" data-i18n-ph="eg1000000" placeholder="e.g., 1000000">
             </div>
             <div class="input-group">
-                <label>Price Per Unit (₹)</label>
-                <input type="number" id="budgetPrice" placeholder="e.g., 50000">
+                <label data-i18n="pricePerUnitLabel">Price Per Unit (₹)</label>
+                <input type="number" id="budgetPrice" data-i18n-ph="eg50000" placeholder="e.g., 50000">
             </div>
             <div class="input-group" style="min-width: 100%;">
-                <label>Pricing Unit</label>
+                <label data-i18n="pricingUnit">Pricing Unit</label>
                 <select id="budgetPriceUnit">
-                    <option value="sqft" selected>Per Sq Ft</option>
-                    <option value="kuzhi">Per Kuzhi</option>
-                    <option value="cent">Per Cent</option>
-                    <option value="ground">Per Ground</option>
-                    <option value="maa">Per Maa</option>
-                    <option value="acre">Per Acre</option>
+                    <option value="sqft" data-i18n="optPerSqFt" selected>Per Sq Ft</option>
+                    <option value="kuzhi" data-i18n="optPerKuzhi">Per Kuzhi</option>
+                    <option value="cent" data-i18n="optPerCent">Per Cent</option>
+                    <option value="ground" data-i18n="optPerGround">Per Ground</option>
+                    <option value="maa" data-i18n="optPerMaa">Per Maa</option>
+                    <option value="acre" data-i18n="optPerAcre">Per Acre</option>
                 </select>
             </div>
         </div>
-        <button onclick="calculateBudget()">Calculate Area</button>
-        <div id="budgetWarning" class="warning">Please enter both budget and price.</div>
+        <button onclick="calculateBudget()" data-i18n="calcAreaBtn">Calculate Area</button>
+        <div id="budgetWarning" class="warning" data-i18n="warn2">Please enter both budget and price.</div>
         <div id="budgetResult" class="result-box"></div>
     </div>
 
     <!-- 3. DIMENSION CALCULATOR -->
     <div class="card" id="cardDimension" style="display: none;">
-        <h2>Find Missing Side (L/B)</h2>
-        <p>Enter your total area and frontage/length to find the other side.</p>
+        <h2 data-i18n="calc3Title">Find Missing Side (L/B)</h2>
+        <p data-i18n="calc3Desc">Enter your total area and frontage/length to find the other side.</p>
         <div class="form-row">
             <div class="input-group">
-                <label>Total Area</label>
-                <input type="number" id="dimAreaVal" placeholder="e.g., 100">
+                <label data-i18n="totalArea">Total Area</label>
+                <input type="number" id="dimAreaVal" data-i18n-ph="eg100" placeholder="e.g., 100">
             </div>
             <div class="input-group">
-                <label>Area Unit</label>
+                <label data-i18n="areaUnit">Area Unit</label>
                 <select id="dimAreaUnit">
-                    <option value="sqft" selected>Sq Ft</option>
-                    <option value="kuzhi">Kuzhi</option>
-                    <option value="cent">Cent</option>
-                    <option value="ground">Ground</option>
-                    <option value="maa">Maa</option>
-                    <option value="acre">Acre</option>
+                    <option value="sqft" data-i18n="optSqFt" selected>Sq Ft</option>
+                    <option value="kuzhi" data-i18n="optKuzhi">Kuzhi</option>
+                    <option value="cent" data-i18n="optCent">Cent</option>
+                    <option value="ground" data-i18n="optGround">Ground</option>
+                    <option value="maa" data-i18n="optMaa">Maa</option>
+                    <option value="acre" data-i18n="optAcre">Acre</option>
                 </select>
             </div>
             <div class="input-group" style="min-width: 100%;">
-                <label>Known Side (ft)</label>
-                <input type="number" id="dimKnownSide" placeholder="e.g., 60">
+                <label data-i18n="knownSideReq">Known Side (ft)</label>
+                <input type="number" id="dimKnownSide" data-i18n-ph="eg60" placeholder="e.g., 60">
             </div>
         </div>
-        <button onclick="calculateDimension()">Calculate Missing Side</button>
-        <div id="dimWarning" class="warning">Please enter both area and known side length.</div>
+        <button onclick="calculateDimension()" data-i18n="calcSideBtn">Calculate Missing Side</button>
+        <div id="dimWarning" class="warning" data-i18n="warn3">Please enter both area and known side length.</div>
         <div id="dimResult" class="result-box"></div>
     </div>
 
@@ -409,10 +412,83 @@
         maximumFractionDigits: 0
     });
 
-    // Helper to format area numbers nicely (up to 2 decimal places)
     const formatArea = (num) => {
         return Number(Math.round(num * 100) / 100).toLocaleString('en-IN');
     };
+
+    // --- LANGUAGE & TRANSLATION SYSTEM ---
+    const translations = {
+        en: {
+            title: "Land Measurement & Pricing", selectCalcType: "Select Calculator Type:",
+            calc1Title: "Area to Total Price", calc1Desc: "Calculate total cost based on the area you want to buy.",
+            calc2Title: "Budget to Area", calc2Desc: "Find out how much land you can buy with a specific budget.",
+            calc3Title: "Find Missing Side (L/B)", calc3Desc: "Enter your total area and frontage/length to find the other side.",
+            areaVal: "Area Value", areaUnit: "Area Unit", priceRate: "Price Rate (₹)", ratePerUnit: "Rate Per Unit",
+            knownSide: "Known Side (ft) <small style='font-weight:normal; color:var(--muted-text);'>(Optional)</small>",
+            knownSideReq: "Known Side (ft)",
+            brokerage: "Brokerage (%) <small style='font-weight:normal; color:var(--muted-text);'>(Optional)</small>",
+            guideline: "Guideline Rate (₹) <small style='font-weight:normal; color:var(--muted-text);'>(Optional)</small>",
+            registration: "Registration (%) <small style='font-weight:normal; color:var(--muted-text);'>(Optional)</small>",
+            calcTotalBtn: "Calculate Total Cost", calcAreaBtn: "Calculate Area", calcSideBtn: "Calculate Missing Side",
+            totalBudget: "Total Budget (₹)", pricePerUnitLabel: "Price Per Unit (₹)", pricingUnit: "Pricing Unit", totalArea: "Total Area",
+            optSqFt: "Sq Ft", optKuzhi: "Kuzhi", optCent: "Cent", optGround: "Ground", optMaa: "Maa", optAcre: "Acre",
+            optPerSqFt: "Per Sq Ft", optPerKuzhi: "Per Kuzhi", optPerCent: "Per Cent", optPerGround: "Per Ground", optPerMaa: "Per Maa", optPerAcre: "Per Acre",
+            eg5: "e.g., 5", eg60: "e.g., 60", eg50000: "e.g., 50000", eg1000000: "e.g., 1000000", eg2: "e.g., 2", eg2000: "e.g., 2000", eg11: "e.g., 11", eg100: "e.g., 100",
+            warn1: "Please enter both area and rate.", warn2: "Please enter both budget and price.", warn3: "Please enter both area and known side length.",
+            resMarketVal: "Land Market Value", resAddCosts: "Additional Costs:", resBrokerage: "Brokerage", resReg: "Registration", resOf: "of",
+            resGLV: "GLV", resMV: "Market Value", resGrandTotal: "Grand Total:", resDimensions: "Dimensions:", resCalc: "Calculation:",
+            resPriceBreakdown: "Price Breakdown per Unit", resAreaConv: "Total Area Conversions", resWith: "With", resCanBuy: "you can buy:",
+            resBasedOn: "Based on Price Breakdown", resMissingSide: "Missing Side Length:", ft: "ft", sqftText: "sq ft"
+        },
+        ta: {
+            title: "நில அளவை மற்றும் விலை", selectCalcType: "கால்குலேட்டரைத் தேர்ந்தெடுக்கவும்:",
+            calc1Title: "பரப்பளவு -> மொத்த விலை", calc1Desc: "நீங்கள் வாங்க விரும்பும் பரப்பளவின் அடிப்படையில் மொத்த விலையைக் கணக்கிடுங்கள்.",
+            calc2Title: "பட்ஜெட் -> பரப்பளவு", calc2Desc: "குறிப்பிட்ட பட்ஜெட்டில் எவ்வளவு நிலம் வாங்கலாம் என்பதைக் கண்டறியவும்.",
+            calc3Title: "விடுபட்ட பக்கத்தைக் கண்டறி (நீ/அ)", calc3Desc: "மொத்த பரப்பளவு மற்றும் ஒரு பக்கத்தின் நீளத்தை உள்ளிட்டு மறுபக்கத்தைக் கண்டறியவும்.",
+            areaVal: "பரப்பளவு", areaUnit: "பரப்பளவு அலகு", priceRate: "விலை (₹)", ratePerUnit: "அலகுக்கான விலை",
+            knownSide: "தெரிந்த பக்கம் (அடி) <small style='font-weight:normal; color:var(--muted-text);'>(விருப்பத்தேர்வு)</small>",
+            knownSideReq: "தெரிந்த பக்கம் (அடி)",
+            brokerage: "தரகர் கட்டணம் (%) <small style='font-weight:normal; color:var(--muted-text);'>(விருப்பத்தேர்வு)</small>",
+            guideline: "வழிகாட்டி மதிப்பு (₹) <small style='font-weight:normal; color:var(--muted-text);'>(விருப்பத்தேர்வு)</small>",
+            registration: "பத்திரப்பதிவு (%) <small style='font-weight:normal; color:var(--muted-text);'>(விருப்பத்தேர்வு)</small>",
+            calcTotalBtn: "மொத்த விலையை கணக்கிடு", calcAreaBtn: "பரப்பளவை கணக்கிடு", calcSideBtn: "பக்கத்தை கணக்கிடு",
+            totalBudget: "மொத்த பட்ஜெட் (₹)", pricePerUnitLabel: "அலகு விலை (₹)", pricingUnit: "விலை அலகு", totalArea: "மொத்த பரப்பளவு",
+            optSqFt: "சதுர அடி", optKuzhi: "குழி", optCent: "சென்ட்", optGround: "கிராண்டு", optMaa: "மா", optAcre: "ஏக்கர்",
+            optPerSqFt: "சதுர அடிக்கு", optPerKuzhi: "குழிக்கு", optPerCent: "சென்ட்டுக்கு", optPerGround: "கிராண்டுக்கு", optPerMaa: "மாவுக்கு", optPerAcre: "ஏக்கருக்கு",
+            eg5: "உதா., 5", eg60: "உதா., 60", eg50000: "உதா., 50000", eg1000000: "உதா., 1000000", eg2: "உதா., 2", eg2000: "உதா., 2000", eg11: "உதா., 11", eg100: "உதா., 100",
+            warn1: "பரப்பளவு மற்றும் விலை வீதத்தை உள்ளிடவும்.", warn2: "பட்ஜெட் மற்றும் விலையை உள்ளிடவும்.", warn3: "பரப்பளவு மற்றும் தெரிந்த பக்கத்தை உள்ளிடவும்.",
+            resMarketVal: "நிலத்தின் சந்தை மதிப்பு", resAddCosts: "கூடுதல் செலவுகள்:", resBrokerage: "தரகர் கட்டணம்", resReg: "பத்திரப்பதிவு", resOf: "இல்",
+            resGLV: "வழிகாட்டி மதிப்பு", resMV: "சந்தை மதிப்பு", resGrandTotal: "ஒட்டுமொத்த தொகை:", resDimensions: "பரிமாணங்கள்:", resCalc: "கணக்கீடு:",
+            resPriceBreakdown: "அலகு வாரியாக விலை", resAreaConv: "பரப்பளவு மாற்றங்கள்", resWith: "", resCanBuy: "மூலம் வாங்கக்கூடிய நிலம்:",
+            resBasedOn: "விலை அடிப்படையில்", resMissingSide: "விடுபட்ட பக்கத்தின் நீளம்:", ft: "அடி", sqftText: "ச.அடி"
+        }
+    };
+
+    let currentLang = 'en';
+    const t = (key) => translations[currentLang][key] || key;
+
+    function applyTranslations() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[currentLang][key]) el.innerHTML = translations[currentLang][key];
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+            const key = el.getAttribute('data-i18n-ph');
+            if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+        });
+        
+        // Re-calculate visible results on language switch
+        if (document.getElementById('costResult').style.display === 'block') calculateTotalCost();
+        if (document.getElementById('budgetResult').style.display === 'block') calculateBudget();
+        if (document.getElementById('dimResult').style.display === 'block') calculateDimension();
+    }
+
+    function toggleLang() {
+        currentLang = currentLang === 'en' ? 'ta' : 'en';
+        document.getElementById('langToggle').innerText = currentLang === 'en' ? 'தமிழ்' : 'EN';
+        try { localStorage.setItem('lang', currentLang); } catch(e) {}
+        applyTranslations();
+    }
 
     function toggleCalculator() {
         const selector = document.getElementById('calcSelector').value;
@@ -422,11 +498,20 @@
         hideWarnings();
     }
 
-    // Initialize the correct view and theme on page load
+    // Initialize the correct view, theme, and language on page load
     window.onload = function() {
         toggleCalculator();
+        
+        // Theme init
         const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
         document.getElementById('themeToggle').innerHTML = currentTheme === 'dark' ? '☀️' : '🌙';
+        
+        // Lang init
+        try {
+            if (localStorage.getItem('lang')) currentLang = localStorage.getItem('lang');
+        } catch (e) {}
+        document.getElementById('langToggle').innerText = currentLang === 'en' ? 'தமிழ்' : 'EN';
+        applyTranslations();
     };
 
     function hideWarnings() {
@@ -438,12 +523,12 @@
     function generateAreaGrid(totalSqft) {
         return `
             <div class="grid-results">
-                <div class="grid-item"><span>Sq Feet</span>${formatArea(totalSqft)}</div>
-                <div class="grid-item"><span>Kuzhi</span>${formatArea(totalSqft / sqftRatios.kuzhi)}</div>
-                <div class="grid-item"><span>Cent</span>${formatArea(totalSqft / sqftRatios.cent)}</div>
-                <div class="grid-item"><span>Ground</span>${formatArea(totalSqft / sqftRatios.ground)}</div>
-                <div class="grid-item"><span>Maa</span>${formatArea(totalSqft / sqftRatios.maa)}</div>
-                <div class="grid-item"><span>Acre</span>${formatArea(totalSqft / sqftRatios.acre)}</div>
+                <div class="grid-item"><span>${t('optSqFt')}</span>${formatArea(totalSqft)}</div>
+                <div class="grid-item"><span>${t('optKuzhi')}</span>${formatArea(totalSqft / sqftRatios.kuzhi)}</div>
+                <div class="grid-item"><span>${t('optCent')}</span>${formatArea(totalSqft / sqftRatios.cent)}</div>
+                <div class="grid-item"><span>${t('optGround')}</span>${formatArea(totalSqft / sqftRatios.ground)}</div>
+                <div class="grid-item"><span>${t('optMaa')}</span>${formatArea(totalSqft / sqftRatios.maa)}</div>
+                <div class="grid-item"><span>${t('optAcre')}</span>${formatArea(totalSqft / sqftRatios.acre)}</div>
             </div>
         `;
     }
@@ -451,12 +536,12 @@
     function generatePriceGrid(pricePerSqft) {
         return `
             <div class="grid-results">
-                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Sq Ft</span>${formatINR.format(pricePerSqft * sqftRatios.sqft)}</div>
-                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Kuzhi</span>${formatINR.format(pricePerSqft * sqftRatios.kuzhi)}</div>
-                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Cent</span>${formatINR.format(pricePerSqft * sqftRatios.cent)}</div>
-                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Ground</span>${formatINR.format(pricePerSqft * sqftRatios.ground)}</div>
-                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Maa</span>${formatINR.format(pricePerSqft * sqftRatios.maa)}</div>
-                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>Per Acre</span>${formatINR.format(pricePerSqft * sqftRatios.acre)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>${t('optPerSqFt')}</span>${formatINR.format(pricePerSqft * sqftRatios.sqft)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>${t('optPerKuzhi')}</span>${formatINR.format(pricePerSqft * sqftRatios.kuzhi)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>${t('optPerCent')}</span>${formatINR.format(pricePerSqft * sqftRatios.cent)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>${t('optPerGround')}</span>${formatINR.format(pricePerSqft * sqftRatios.ground)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>${t('optPerMaa')}</span>${formatINR.format(pricePerSqft * sqftRatios.maa)}</div>
+                <div class="grid-item" style="border-color: var(--grid-border-alert);"><span>${t('optPerAcre')}</span>${formatINR.format(pricePerSqft * sqftRatios.acre)}</div>
             </div>
         `;
     }
@@ -481,16 +566,11 @@
             return;
         }
 
-        // 1. Convert total area to sqft
         const totalSqft = areaVal * sqftRatios[areaUnit];
-        // 2. Convert sqft back to the unit that the rate is charged in
         const areaInRateUnit = totalSqft / sqftRatios[rateUnit];
-        // 3. Multiply by rate
         const totalCost = areaInRateUnit * rate;
-        // 4. Calculate price per sqft
         const pricePerSqft = totalCost / totalSqft;
 
-        // 5. Additional Costs
         const brokerageAmount = totalCost * (brokeragePct / 100);
         
         let regAmount = 0;
@@ -508,18 +588,18 @@
 
         let html = `
             <div style="margin-bottom: 15px;">
-                <div style="font-size: 0.9em; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.5px;">Land Market Value</div>
+                <div style="font-size: 0.9em; color: var(--muted-text); text-transform: uppercase; letter-spacing: 0.5px;">${t('resMarketVal')}</div>
                 <span class="highlight-text">${formatINR.format(totalCost)}</span>
             </div>
         `;
 
         if (brokeragePct > 0 || regPct > 0) {
             html += `<div class="additional-costs-box">`;
-            html += `<div style="font-weight: bold; margin-bottom: 10px; color: var(--card-title);">Additional Costs:</div>`;
+            html += `<div style="font-weight: bold; margin-bottom: 10px; color: var(--card-title);">${t('resAddCosts')}</div>`;
             
             if (brokeragePct > 0) {
                 html += `<div class="cost-row">
-                            <span>Brokerage (${brokeragePct}%):</span>
+                            <span>${t('resBrokerage')} (${brokeragePct}%):</span>
                             <strong>${formatINR.format(brokerageAmount)}</strong>
                          </div>`;
             }
@@ -527,19 +607,19 @@
             if (regPct > 0) {
                 if (guidelineRate > 0) {
                     html += `<div class="cost-row">
-                                <span>Registration (${regPct}% of ${formatINR.format(totalGuidelineValue)} GLV):</span>
+                                <span>${t('resReg')} (${regPct}% ${t('resOf')} ${formatINR.format(totalGuidelineValue)} ${t('resGLV')}):</span>
                                 <strong>${formatINR.format(regAmount)}</strong>
                              </div>`;
                 } else {
                     html += `<div class="cost-row">
-                                <span>Registration (${regPct}% of Market Value):</span>
+                                <span>${t('resReg')} (${regPct}% ${t('resOf')} ${t('resMV')}):</span>
                                 <strong>${formatINR.format(regAmount)}</strong>
                              </div>`;
                 }
             }
             
             html += `<div class="grand-total-row">
-                        <strong>Grand Total:</strong>
+                        <strong>${t('resGrandTotal')}</strong>
                         <strong>${formatINR.format(grandTotal)}</strong>
                      </div>`;
             html += `</div>`;
@@ -549,18 +629,18 @@
             const missingSide = totalSqft / knownSide;
             html += `
                 <div style="margin-bottom: 15px; font-size: 1.1em;">
-                    <strong>Dimensions:</strong> ${formatArea(knownSide)} ft &times; <span style="color: var(--accent-orange); font-weight: bold;">${formatArea(missingSide)} ft</span> 
+                    <strong>${t('resDimensions')}</strong> ${formatArea(knownSide)} ${t('ft')} &times; <span style="color: var(--accent-orange); font-weight: bold;">${formatArea(missingSide)} ${t('ft')}</span> 
                     <div style="font-size: 0.8em; color: var(--muted-text); margin-top: 3px;">
-                        Calculation: ${formatArea(totalSqft)} sq ft / ${formatArea(knownSide)} ft = ${formatArea(missingSide)} ft
+                        ${t('resCalc')} ${formatArea(totalSqft)} ${t('sqftText')} / ${formatArea(knownSide)} ${t('ft')} = ${formatArea(missingSide)} ${t('ft')}
                     </div>
                 </div>
             `;
         }
 
-        html += `<div class="section-title">Price Breakdown per Unit</div>`;
+        html += `<div class="section-title">${t('resPriceBreakdown')}</div>`;
         html += generatePriceGrid(pricePerSqft);
 
-        html += `<div class="section-title">Total Area Conversions</div>`;
+        html += `<div class="section-title">${t('resAreaConv')}</div>`;
         html += generateAreaGrid(totalSqft);
 
         resultBox.innerHTML = html;
@@ -584,10 +664,14 @@
         const totalSqft = totalPurchasableUnits * sqftRatios[priceUnit];
         const pricePerSqft = price / sqftRatios[priceUnit];
 
-        let html = `<div style="margin-bottom: 10px;"><strong>With ${formatINR.format(budget)}, you can buy:</strong></div>`;
+        // Format translation dynamically
+        const withPrefix = currentLang === 'en' ? t('resWith') + ' ' : '';
+        const amtStr = formatINR.format(budget);
+        
+        let html = `<div style="margin-bottom: 10px;"><strong>${withPrefix}${amtStr} ${t('resCanBuy')}</strong></div>`;
         html += generateAreaGrid(totalSqft);
         
-        html += `<div class="section-title">Based on Price Breakdown</div>`;
+        html += `<div class="section-title">${t('resBasedOn')}</div>`;
         html += generatePriceGrid(pricePerSqft);
 
         resultBox.innerHTML = html;
@@ -611,12 +695,12 @@
         const missingSide = totalSqft / knownSide;
 
         let html = `
-            <div style="margin-bottom: 10px;"><strong>Total Area:</strong> ${formatArea(totalSqft)} sq ft</div>
-            <div><strong>Missing Side Length:</strong></div>
-            <span class="highlight-text" style="color: var(--accent-orange);">${formatArea(missingSide)} feet</span>
+            <div style="margin-bottom: 10px;"><strong>${t('totalArea')}:</strong> ${formatArea(totalSqft)} ${t('sqftText')}</div>
+            <div><strong>${t('resMissingSide')}</strong></div>
+            <span class="highlight-text" style="color: var(--accent-orange);">${formatArea(missingSide)} ${t('ft')}</span>
         `;
         
-        html += `<div class="section-title">Total Area Conversions</div>`;
+        html += `<div class="section-title">${t('resAreaConv')}</div>`;
         html += generateAreaGrid(totalSqft);
 
         resultBox.innerHTML = html;
